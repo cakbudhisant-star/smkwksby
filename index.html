@@ -43,6 +43,12 @@ button,input,select,textarea{font:inherit;min-height:40px}
 .topbar{background:#000;color:var(--muted);font-size:.88rem;padding:.45rem 0;border-bottom:1px solid var(--steel);font-family:var(--mono)}
 .topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .topbar b{color:var(--amber)}
+@media(max-width:640px){
+  .topbar{font-size:.8rem;padding:.4rem 0}
+  .topbar .wrap{flex-direction:column;gap:.15rem;flex-wrap:nowrap}
+  .top-jam,.top-kontak{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-email{display:none}
+}
 /* header baja gelap */
 header.site{background:linear-gradient(180deg,#1a2029,#10141a);border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .head-in{display:flex;align-items:center;gap:16px;padding:14px 0}
@@ -240,8 +246,8 @@ code{background:#000;border:1px solid var(--steel);padding:.1rem .4rem;border-ra
 <body>
 
 <div class="topbar"><div class="wrap">
-  <span>🕐 <b id="jam">Memuat jam…</b></span>
-  <span>📞 (031) 99017261 &nbsp;·&nbsp; ✉️ <span class="ph">[email sekolah]</span></span>
+  <span class="top-jam">🕐 <b id="jam">Memuat jam…</b></span>
+  <span class="top-kontak">📞 (031) 99017261<span class="top-email"> &nbsp;·&nbsp; ✉️ <span class="ph">[email sekolah]</span></span></span>
 </div></div>
 
 <header class="site">
@@ -640,9 +646,11 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 /* ---------- Jam & tanggal live WIB ---------- */
 function tickJam(){
   try{
-    var f = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",
-      day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
-    $("#jam").textContent = f.format(new Date()).replace(/\./g,":") + " WIB";
+    var kecil = window.innerWidth <= 640;
+    var f = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",
+      weekday:kecil?"short":"long",day:"numeric",month:kecil?"short":"long",year:"numeric",
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    $("#jam").textContent = f.format(new Date()).replace(/\./g,":").replace(/ pukul /," • ").replace(/,\s(?=\d{2}:)/," • ") + " WIB";
   }catch(e){ $("#jam").textContent = new Date().toLocaleString("id-ID") + " WIB"; }
 }
 tickJam(); setInterval(tickJam,1000);
