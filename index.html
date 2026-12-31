@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Website resmi SMK Wahana Karya Surabaya — Terampil dan Berkarakter. Jurusan Multimedia dan Teknik Pemesinan. Info PPDB/SPMB, profil, jurusan, fasilitas, ekstrakurikuler, berita, dan kontak sekolah.">
-<!-- [logo sekolah] belum tersedia -->
+<link rel="icon" type="image/png" href="assets/logo-smwk.png">
 <title>SMK Wahana Karya Surabaya — Terampil dan Berkarakter</title>
 <style>
 /* SMK Wahana Karya — tema gelap industri/bengkel: karbon, baja, oranye safety */
@@ -46,7 +46,9 @@ button,input,select,textarea{font:inherit;min-height:40px}
 /* header baja gelap */
 header.site{background:linear-gradient(180deg,#1a2029,#10141a);border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .head-in{display:flex;align-items:center;gap:16px;padding:14px 0}
-.head-in .logo{height:62px;width:auto}
+.head-in .logo{height:66px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.foot-logo{height:64px;width:auto;margin-bottom:.6rem}
+.chat-head .chat-logo{height:30px;width:auto;vertical-align:-8px;margin-right:.45rem}
 .logo-ph{width:62px;height:62px;flex:0 0 62px;border:2px dashed var(--orange);background:#221606;color:var(--amber);
   display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.72rem;font-family:var(--mono);
   clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
@@ -244,7 +246,7 @@ code{background:#000;border:1px solid var(--steel);padding:.1rem .4rem;border-ra
 
 <header class="site">
   <div class="wrap head-in">
-    <div class="logo-ph" aria-label="Logo sekolah belum tersedia">[LOGO]</div>
+    <img class="logo" src="assets/logo-smwk.png" alt="Logo SMK Wahana Karya Surabaya">
     <div class="brand">
       <h1>SMK WAHANA KARYA SURABAYA</h1>
       <p>TERAMPIL DAN BERKARAKTER</p>
@@ -482,6 +484,7 @@ code{background:#000;border:1px solid var(--steel);padding:.1rem .4rem;border-ra
   <div class="wrap">
     <div class="foot-grid">
       <div>
+        <img class="foot-logo" src="assets/logo-smwk.png" alt="Logo SMK Wahana Karya Surabaya">
         <h3>SMK Wahana Karya Surabaya</h3>
         <p>TERAMPIL DAN BERKARAKTER.<br>Jl. Mbah Wongso I, Dkh. Karang Ploso Bangkingan, Surabaya</p>
       </div>
@@ -498,7 +501,7 @@ code{background:#000;border:1px solid var(--steel);padding:.1rem .4rem;border-ra
 
 <button class="chat-fab" id="chatFab" type="button" aria-label="Tanya Sekolah"><span aria-hidden="true">💬</span> <span class="fab-txt">Tanya Sekolah</span></button>
 <div class="chatbox" id="chatBox" role="dialog" aria-label="Chatbot SMK Wahana Karya">
-  <div class="chat-head"><span>💬 Tanya Sekolah — SMK Wahana Karya</span><button id="chatClose" aria-label="Tutup chat">✕</button></div>
+  <div class="chat-head"><span><img class="chat-logo" src="assets/logo-smwk.png" alt="">Tanya Sekolah — SMK Wahana Karya</span><button id="chatClose" aria-label="Tutup chat">✕</button></div>
   <div class="chat-log" id="chatLog"></div>
   <div class="chips" id="chatChips"></div>
   <form class="chat-in" id="chatForm">
